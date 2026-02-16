@@ -1,0 +1,506 @@
+<html lang="en"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-912D4ZR2HV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-912D4ZR2HV');
+</script>
+
+<!-- Robust Anti-Reload (Blocking Live Server) -->
+<script>
+(function() {
+    const block = (m) => console.log("Blocking reload attempt: " + m);
+    try {
+        // Simple override
+        window.location.reload = function() { block("location.reload"); };
+        window.history.go = function() { block("history.go"); };
+        window.location.replace = function() { block("location.replace"); };
+        
+        // Prevent meta refresh
+        const preventRefresh = () => {
+            const refresh = document.querySelector('meta[http-equiv="refresh"]');
+            if (refresh) {
+                console.log("Blocking meta refresh");
+                refresh.remove();
+            }
+        };
+        setInterval(preventRefresh, 1000);
+
+        // Block beforeunload popup if it exists
+        window.addEventListener('beforeunload', (event) => {
+            event.stopImmediatePropagation();
+        }, true);
+
+    } catch(e) { console.error("Reload fix error:", e); }
+})();
+</script>
+
+        
+        
+
+        
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta charset="utf-8">
+
+        <!-- <script src="/poki-sdk.js"></script> -->
+
+        <!-- Set the title bar of the page -->
+        <title>Tinyfishing - Play Online for Free</title>
+    <meta name="description" content="Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!"> 
+    <meta name="author" content="HSINI">
+    <script type="text/javascript" src="/js/main.js"></script>
+    <link rel="shortcut icon" href="../../images/ico.ico" type="image/x-icon">
+    <script src="../../storage/js/cloak.js"></script>
+        <!-- Set the background colour of the document -->
+        <style>
+            body {
+              background: #000;
+              color: #cccccc;
+              margin: 0px;
+              padding: 0px;
+              border: 0px;
+            }
+            canvas {
+                      image-rendering: optimizeSpeed;
+                      -webkit-interpolation-mode: nearest-neighbor;
+                      margin: 0px;
+                      padding: 0px;
+                      border: 0px;
+            }
+            :-webkit-full-screen #canvas {
+                 width: 100%;
+                 height: 100%;
+            }
+            invisible_button
+            {
+              background-color:   rgba(1, 1, 1, 1);
+              background-repeat:  no-repeat;
+              border:             none;
+              cursor:             disabled;
+              overflow:           hidden;
+              outline:            none;
+              bottom:             0;
+              left:               0;
+              position:           absolute;
+              width:              100px;
+              height:             100px;
+              top:                0px;
+              left:               0px;
+              pointer-events:     none;
+              filter:             alpha(opacity=0);
+              -mos-opacity:       0.0;
+              opacity:            0.0;
+              display:            block;
+              z-index:            2;   
+              -moz-user-select:   -moz-none;
+              -khtml-user-select: none;
+              -webkit-user-select:none;
+               /*
+                 Introduced in IE 10.
+                 See http://ie.microsoft.com/testdrive/HTML5/msUserSelect/
+               */
+              -ms-user-select:    none;
+              user-select:        none;
+            }
+            div.gm4html5_div_class
+            {
+              margin: 0px;
+              padding: 0px;
+              border: 0px;
+            }
+            /* START - Login Dialog Box */
+            div.gm4html5_login
+            {
+                 padding: 20px;
+                 position: absolute;
+                 border: solid 2px #000000;
+                 background-color: #404040;
+                 color:#00ff00;
+                 border-radius: 15px;
+                 box-shadow: #101010 20px 20px 40px;
+            }
+            div.gm4html5_cancel_button
+            {
+                 float: right;
+            }
+            div.gm4html5_login_button
+            {
+                 float: left;
+            }
+            div.gm4html5_login_header
+            {
+                 text-align: center;
+            }
+            /* END - Login Dialog Box */
+            :-webkit-full-screen {
+               width: 100%;
+               height: 100%;
+            }
+
+            #sbar1 {
+              border-radius: 25px;
+              background: #73AD21;
+              padding: 20px;
+              width: 200px;
+              height: 150px;
+            }
+        </style>
+
+        <script>
+          if(!Number.isNaN && window.isNaN) Number.isNaN = isNaN;
+          //if (typeof Math.sign === 'undefined') { Math.sign = function (x) { return x > 0 ? 1 : x < 0 ? -1 : x; } }
+        </script>
+
+    <style>
+.pokiSdkContainer {
+	overflow: hidden;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.pokiSdkContainer.pokiSdkFixed {
+	position: fixed;
+}
+
+.pokiSdkContainer.pokiSdkVisible {
+	display: block;
+}
+
+.pokiSdkContainer.pokiSdkHidden,
+.pokiSdkSpinnerContainer.pokiSdkHidden {
+	display: none;
+}
+
+.pokiSdkContainer.pokiSdkHidden,
+.pokiSdkSpinnerContainer {
+	pointer-events: none;
+}
+
+.pokiSdkSpinnerContainer {
+	z-index: 10;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: url('https://a.poki.com/images/thumb_anim_2x.gif') 50% 50% no-repeat;
+	user-select: none;
+}
+
+.pokiSdkInsideContainer {
+	background: #000;
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+
+	opacity: 0;
+	-webkit-transition: opacity 0.5s ease-in-out;
+	-moz-transition: opacity 0.5s ease-in-out;
+	-ms-transition: opacity 0.5s ease-in-out;
+	-o-transition: opacity 0.5s ease-in-out;
+	transition: opacity 0.5s ease-in-out;
+}
+
+.pokiSdkContainer.pokiSdkVisible .pokiSdkInsideContainer {
+	opacity: 1;
+}
+
+.pokiSDKAdContainer, .pokiSdkVideoContainer {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+}
+
+.pokiSdkStartAdButton {
+	position: absolute;
+	z-index: 9999;
+	top: 0;
+
+	padding-top: 10%;
+	width: 100%;
+	height: 100%;
+	text-align: center;
+	color: #FFF;
+
+	font: 700 15pt 'Arial', sans-serif;
+	font-weight: bold;
+	letter-spacing: 1px;
+	transition: 0.1s ease-in-out;
+	line-height: 1em;
+}
+
+.pokiSdkPauseButton {
+	cursor:pointer;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+}
+
+.pokiSdkPauseButton:before {
+	content: '';
+	position: absolute;
+	width: 100px;
+	height: 100px;
+	display: block;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	user-select: none;
+	background-color: rgba(0, 0, 0, 0.6);
+	transition: background-color 0.5s ease;
+	animation: 1s linear infinite pulse;
+}
+
+.pokiSdkPauseButton:after {
+	content: '';
+	position: absolute;
+	display: block;
+	box-sizing: border-box;
+	border-color: transparent transparent transparent #fff;
+	border-style: solid;
+	border-width: 26px 0 26px 40px;
+	pointer-events: none;
+	animation: 1s linear infinite pulse;
+	left: 6px;
+}
+.pokiSdkPauseButtonBG {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: block;
+    content: '';
+    background: rgba(0, 43, 80, 0.5);
+    width: 100%;
+    height: 100%;
+}
+
+.pokiSdkPauseButtonBG:hover{
+	background: rgba(0, 43, 80, 0.7);
+}
+
+@keyframes pulse {
+	0% {
+		transform: translate(-50%, -50%) scale(0.95);
+	}
+	70% {
+		transform: translate(-50%, -50%) scale(1.1);
+	}
+	100% {
+		transform: translate(-50%, -50%) scale(0.95);
+	}
+}
+
+.pokiSdkProgressContainer {
+	background: #B8C7DD;
+	width: 100%;
+	height: 5px;
+	position: absolute;
+	bottom: 0;
+	z-index: 9999;
+}
+
+.pokiSdkProgressBar {
+	position:relative;
+	bottom:0px;
+	background: #FFDC00;
+	height: 100%;
+	width: 0%;
+	transition: width 0.5s;
+	transition-timing-function: linear;
+}
+
+.pokiSdkProgressBar.pokiSdkVisible, .pokiSdkPauseButton.pokiSdkVisible, .pokiSdkStartAdButton.pokiSdkVisible {
+	display: block;
+	pointer-events: auto;
+}
+
+.pokiSdkProgressBar.pokiSdkHidden, .pokiSdkPauseButton.pokiSdkHidden, .pokiSdkStartAdButton.pokiSdkHidden {
+	display: none;
+	pointer-events: none;
+}
+</style>
+    <meta property="og:title" content="Tinyfishing - Play Online for Free">
+    <meta property="og:description" content="Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://unlockedgames.io/tinyfishing/">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "SoftwareApplication"
+  ],
+  "name": "Tinyfishing",
+  "description": "Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!",
+  "url": "https://unlockedgames.io/tinyfishing/",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "genre": "Arcade",
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}</script>
+
+    <meta property="og:title" content="Tinyfishing - Play Online for Free">
+    <meta property="og:description" content="Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://unlockedgames.io/tinyfishing/">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "SoftwareApplication"
+  ],
+  "name": "Tinyfishing",
+  "description": "Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!",
+  "url": "https://unlockedgames.io/tinyfishing/",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "genre": "Arcade",
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}</script>
+
+    <meta property="og:title" content="Tinyfishing - Play Online for Free">
+    <meta property="og:description" content="Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://unlockedgames.io/tinyfishing/">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "SoftwareApplication"
+  ],
+  "name": "Tinyfishing",
+  "description": "Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!",
+  "url": "https://unlockedgames.io/tinyfishing/",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "genre": "Arcade",
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}</script>
+
+    <meta property="og:title" content="Tinyfishing - Play Online for Free">
+    <meta property="og:description" content="Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://unlockedgames.io/tinyfishing/">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "SoftwareApplication"
+  ],
+  "name": "Tinyfishing",
+  "description": "Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!",
+  "url": "https://unlockedgames.io/tinyfishing/",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "genre": "Arcade",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "HSINI"
+  }
+}</script>
+
+    <meta property="og:title" content="Tinyfishing - Play Online for Free">
+    <meta property="og:description" content="Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://unlockedgames.io/tinyfishing/">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "SoftwareApplication"
+  ],
+  "name": "Tinyfishing",
+  "description": "Play Tinyfishing online for free. Unblocked and available on all devices. Experience the best Tinyfishing gameplay now!",
+  "url": "https://unlockedgames.io/tinyfishing/",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "genre": "Arcade",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "HSINI"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "hsinidev"
+  }
+}</script>
+</head>
+
+    <body style="overflow: hidden;">
+
+          
+            
+            
+
+        <div class="gm4html5_div_class" id="gm4html5_div_id" style="padding-top: 20px; position: absolute; height: 488px;">
+            <canvas id="canvas" width="640" height="360" style="position: absolute; left: 0px; top: 0px; width: 640px; height: 360px;">
+                     <p>Your browser doesn't support HTML5 canvas.</p>
+            </canvas>
+        </div>
+        <!-- Run the game code -->
+        <script type="text/javascript" src="html5game/TinyFishing.js"></script>
+
+
+
+
+        <script>
+
+      if(!window.AudioContext && !window.webkitAudioContext) g_WebAudioContext = {};
+          GameMaker_Init();
+       if(!window.AudioContext && !window.webkitAudioContext) g_WebAudioContext = null;
+
+        </script>
+
+
+    
+<!-- SEO CONTENT (Hidden) -->
+<div class="seo-generated-content" style="display:none; visibility:hidden;">
+<h2>Welcome to Tinyfishing</h2>
+Tinyfishing is a captivating browser game that challenges players to catch tiny fish, build a thriving fishing village, and explore an ever-changing ocean. In this comprehensive guide, we'll delve into everything you need to know about playing Tinyfishing.
+
+<h3>Game Overview</h3>
+The goal of the game is simple: catch as many fish as possible while constructing and managing your fishing village. With each new day, a fresh wave of fish arrives, offering opportunities for profit and adventure.
+
+To get started, choose a suitable location on the map to begin building your village. As you progress through the game, you'll unlock new buildings, items, and upgrades to enhance your fishing experience.
+
+<h3>How to Play</h3>
+To start playing, simply open Tinyfishing in your browser and navigate to the map view by clicking on the "Map" button at the top right corner. Select a suitable location for your village, then click on the "Fish" button to begin catching fish.
+
+As you catch fish, they will be added to your inventory. You can use these fish to feed your villagers, upgrade buildings, or sell them for profit. Each day, new fish will arrive in the ocean, offering opportunities to build a thriving fishing village.
+
+<h3>Tips and Tricks for Success</h3>
+Here are some tips and tricks to help you succeed in Tinyfishing:
+• Choose a suitable location: Look for areas with plenty of fish, as well as access to resources like water levels and seaweed.
+• Upgrade your buildings: Upgrading your buildings will increase your fishing capacity, allow for more fish to be caught per hour, and provide additional features like storage rooms and marketplaces.
+• Manage your resources: Keep an eye on your food supply, water levels, and other resources to ensure you have enough to sustain yourself and your villagers.
+• Monitor the ocean conditions: The weather and tide will affect the number of fish that arrive each day. Plan your fishing trips accordingly.
+
+<h3>Why You Should Play Tinyfishing</h3>
+Tinyfishing offers a unique blend of strategy, management, and adventure that makes it an engaging and enjoyable game. Here are just a few reasons why you should give it a try:
+• Relaxing gameplay: With its calming music and soothing graphics, Tinyfishing is the perfect game to unwind with.
+• High replayability: Each day's catch will be different due to the ocean conditions, fish arrival times, and other factors. This ensures that no two days are alike.
+• Customization options: You can customize your village, upgrade buildings, and change the appearance of items to suit your preferences.
+
+<h2>Conclusion</h2>
+Tinyfishing is a delightful browser game that challenges players to catch tiny fish, build a thriving fishing village, and explore an ever-changing ocean. With its engaging gameplay, high replayability, and customization options, Tinyfishing is sure to become one of your favorite games. So why not give it a try today?
+</div>
+</body></html>
